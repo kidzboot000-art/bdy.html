@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaun Banega Birthday Queen 🎀</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Trebuchet MS',Arial,sans-serif;
+  color:white;
+  background:linear-gradient(135deg,#210b3b,#702c91,#d64b9c);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+.container {
+  width:100%;
+  max-width:520px;
+  background:rgba(25,8,48,.91);
+  border:2px solid #e9b5ff;
+  border-radius:25px;
+  padding:25px 20px;
+  text-align:center;
+  box-shadow:0 0 35px #e35dff70;
+}
+
+h1 { color:#ffd76a; font-size:27px; }
+h2 { color:#ffc4e7; }
+p { line-height:1.7; }
+.crown { font-size:65px; }
+
+button {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:2px solid #ffd76a;
+  border-radius:14px;
+  background:linear-gradient(90deg,#a53ac7,#e44c9b);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  transform:scale(1.02);
+  box-shadow:0 0 15px #ffb8e8;
+}
+
+.option {
+  background:#54216f;
+  border-color:#dca9f7;
+  text-align:left;
+}
+
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.next {
+  background:linear-gradient(90deg,#e8a52e,#ffca61);
+  color:#351044;
+  border-color:#fff0a8;
+}
+
+.back {
+  background:linear-gradient(90deg,#54216f,#8739a8);
+  border:2px solid #dca9f7;
+  color:white;
+}
+
+.hidden { display:none; }
+
+#feedback,#bonusFeedback {
+  min-height:55px;
+  color:#ffe08b;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.progress {
+  height:9px;
+  background:#633c77;
+  border-radius:20px;
+  margin:18px 0;
+  overflow:hidden;
+}
+
+#progressBar {
+  height:100%;
+  width:0%;
+  background:#ffd76a;
+  transition:.3s;
+}
+
+.letter {
+  white-space:pre-line;
+  text-align:left;
+  background:#54216f;
+  padding:18px;
+  border-radius:15px;
+  line-height:1.9;
+  border:1px solid #e7b4ff;
+}
+
+.small {
+  color:#e8c8f7;
+  font-size:13px;
+}
+
+.gift {
+  font-size:90px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-12px);}
+}
+
+.final-message {
+  line-height:1.9;
+  font-size:19px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- GIFT CARD -->
+
+<section id="gift">
+  <div class="crown">🎀</div>
+  <h1>A SPECIAL GIFT FOR YOU</h1>
+  <h2>Happy Birthday Sabu! 🥹</h2>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p>Something special is waiting for you!<br>Open your birthday gift, Sabu! ❤️</p>
+  <button onclick="openGift()">OPEN YOUR GIFT 🎁</button>
+  <p class="small">Made with love by Pratik AKA Rolambo ❤️</p>
+</section>
+
+<!-- BIRTHDAY WISH -->
+
+<section id="birthday" class="hidden">
+  <div class="crown">👑</div>
+  <h1>HAPPY BIRTHDAY SABU! 🎂</h1>
+  <h2>From Pratik AKA Rolambo ❤️</h2>
+
+  <div class="letter">Happy birthday to you Sabu 😘😘😘😘
+
+Aja timro janmadin ko timii lai dherai dherai subhakamana 🎉🎉🎉
+
+Jinban ma dheraii aagdii badnu mero sath kaile na chodnu 🥹🥹🥹
+
+Mamii laii Maya garnu padnu thulo manxe hunu bank ma jagir khanu 😘😘😘😘 🎀
+
+Ani na resaunu dheraii Motii na hunu dheraii na khanu Gym janu 💐💐.
+
+Ani Kaile kai Buda lai paisa haldenu salary (Salary ma Ganda NAJAR XA 😁)
+
+Hamro sath kaile na chutos 🥹🥹🥹🥹
+
+Once again happy birthday to my sweet heart janeman 😘💋💋💋💋💋💋</div>
+
+  <button class="back" onclick="goBack()">⬅ BACK</button>
+  <button class="next" onclick="showReady()">NEXT ➜</button>
+</section>
+
+<!-- GAME INTRO -->
+
+<section id="ready" class="hidden">
+  <div class="crown">🎤</div>
+  <h1>KAUN BANEGA</h1>
+  <h1>BIRTHDAY QUEEN 👑</h1>
+  <h2>🎂 Special Birthday Edition 🎂</h2>
+
+  <p>
+    Welcome to the biggest birthday game!
+    <br><br>
+    Contestant: <b>Sabita Siwakoti</b>
+    <br>
+    AKA Sabu / Bubu 🎀
+    <br><br>
+    Host: <b>Pratik AKA Rolambo</b> 🎤
+  </p>
+
+  <h2>ARE YOU READY TO PLAY? 🤪</h2>
+
+  <button onclick="startGame()">YES 😎❤️</button>
+  <button class="option" onclick="noMeansNo()">NO 😒</button>
+
+  <div id="readyFeedback"></div>
+
+  <button class="back" onclick="goBack()">⬅ BACK</button>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="hidden">
+  <h2>🎤 Pratik AKA Rolambo</h2>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <p id="questionNumber"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <div id="feedback"></div>
+
+  <button id="nextButton" class="next hidden"
+    onclick="nextQuestion()">NEXT ➜</button>
+
+  <button class="back" onclick="goBack()">⬅ BACK</button>
+</section>
+
+<!-- BONUS -->
+
+<section id="bonus" class="hidden">
+  <div class="crown">🏆</div>
+  <h1>BONUS QUESTION!</h1>
+  <p>Wait Sabu! The game is not finished yet. 🤪</p>
+  <h2>Pratik lai k maan parxa?</h2>
+
+  <div id="bonusOptions"></div>
+  <div id="bonusFeedback"></div>
+
+  <button id="bonusNext" class="next hidden"
+    onclick="showFinal()">NEXT ➜</button>
+
+  <button class="back" onclick="goBack()">⬅ BACK</button>
+</section>
+
+<!-- FINAL -->
+
+<section id="final" class="hidden">
+  <div class="crown">🎂👑🎀</div>
+  <h1>HAPPY BIRTHDAY AGAIN!</h1>
+
+  <div class="final-message">
+    <h2>Happy birthday again my sweet heart 🥹🥹😘😘😘</h2>
+    <h2>And happy new year Mero sanuu 😘😘💋💋💋💋🎀🎉</h2>
+  </div>
+
+  <p>Thank you for playing game 🤪</p>
+  <h2>❤️ FROM PRATIK ❤️</h2>
+  <p>Our Birthday Queen Forever! 👑</p>
+
+  <button class="back" onclick="goBack()">⬅ BACK</button>
+  <button class="next" onclick="location.reload()">PLAY AGAIN 🔄</button>
+</section>
+
+</div>
+
+<script>
+
+// QUESTIONS
+
+const questions = [
+{
+q:"Aja kasko bdy ko Toady's is who's bdy",
+options:["Sabu","bubu","option 1","option 2"],
+correct:0,
+message:"Correct! Of course, today is our Birthday Queen's day! 👑"
+},
+{
+q:"Sabase dheraii jhagada ko garxa",
+options:["Sabu","Option 1","option 1/2","option 3"],
+correct:0,
+message:"Haha! Sabu is the winner of jhagada competition! 😂"
+},
+{
+q:"Pratik Aka rolambo hxm xa ke xaina",
+options:["Yes","No"],
+correct:0,
+message:"Obviously! Pratik is always right! 😎"
+},
+{
+q:"Sabu ko height kati xa",
+options:["3'4","3'5","5'5","Option 1"],
+correct:0,
+message:"Correct! You found the only available answer! 🤪"
+},
+{
+q:"Aja Bata sabu kati barsa ko lagii",
+options:["13","14","15","18"],
+correct:1,
+message:"Correct! Happy birthday, Sabu! 🎂"
+},
+{
+q:"Pratik Aka rolamboo is intelligent than Sabu or not",
+options:["yes","No"],
+correct:0,
+message:"Correct! Pratik is the intelligent one! 😂"
+},
+{
+q:"Aba hard question Which is your favourite subject",
+options:["samajik","Eco","Account","All of above"],
+correct:0,
+message:"Correct! Samajik! 🥳"
+},
+{
+q:"is Pratik is smarter than Sabu",
+options:["Yes","Option 1","Same as above","All of above"],
+correct:0,
+message:"Correct! No doubt about Pratik! 😂"
+},
+{
+q:"One of the hardest question Whom do you love?",
+options:["Mom","Pratik Aka rolamboo"],
+correct:[0,1],
+messages:[
+"Correct! You love your Mom and Pratik too! ❤️",
+"Correct! You love Pratik and your Mom too! 😂❤️"
+]
+},
+{
+q:"Whom will you marry? 🥹",
+options:[
+"Pratik Aka rolamboo",
+"Option 1",
+"Option 2",
+"All of above"
+],
+correct:[0,1,2,3],
+message:"CONGRATULATIONS! YOU HAVE WON THE GAME! 🏆❤️"
+}
+];
+
+let current = 0;
+let answered = false;
+
+// BACK HISTORY
+
+let history = [];
+
+function currentScreen() {
+  const screens = [
+    "gift","birthday","ready","quiz","bonus","final"
+  ];
+
+  return screens.find(id =>
+    !document.getElementById(id).classList.contains("hidden")
+  );
+}
+
+function hideAll() {
+  document.querySelectorAll(".container section")
+    .forEach(s => s.classList.add("hidden"));
+}
+
+function navigate(screen) {
+  history.push({
+    screen:currentScreen(),
+    question:current
+  });
+
+  hideAll();
+  document.getElementById(screen).classList.remove("hidden");
+}
+
+function goBack() {
+  if (!history.length) return;
+
+  const previous = history.pop();
+
+  hideAll();
+
+  document.getElementById(previous.screen)
+    .classList.remove("hidden");
+
+  current = previous.question;
+
+  if (previous.screen === "quiz") {
+    loadQuestion();
+  }
+}
+
+// GIFT
+
+function openGift() {
+  navigate("birthday");
+}
+
+function showReady() {
+  navigate("ready");
+}
+
+// YES / NO
+
+function noMeansNo() {
+  document.getElementById("readyFeedback").innerText =
+    "😂 NO MEANS NO! But this game requires YES! Try YES 😎❤️";
+}
+
+// START GAME
+
+function startGame() {
+  current = 0;
+  history.push({screen:"ready",question:current});
+  hideAll();
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+}
+
+// LOAD QUESTION
+
+function loadQuestion() {
+  answered = false;
+
+  const q = questions[current];
+
+  document.getElementById("questionNumber").innerText =
+    "Question " + (current+1) + " / " + questions.length;
+
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("feedback").innerText = "";
+
+  document.getElementById("nextButton")
+    .classList.add("hidden");
+
+  document.getElementById("progressBar").style.width =
+    ((current+1)/questions.length*100)+"%";
+
+  const area = document.getElementById("options");
+  area.innerHTML = "";
+
+  q.options.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.innerText =
+      String.fromCharCode(65+index)+". "+option;
+
+    button.onclick = () => selectAnswer(index);
+    area.appendChild(button);
+  });
+}
+
+// ANSWERS
+
+function selectAnswer(index) {
+  if (answered) return;
+
+  const q = questions[current];
+
+  const correct = Array.isArray(q.correct)
+    ? q.correct.includes(index)
+    : index === q.correct;
+
+  if (!correct) {
+    document.getElementById("feedback").innerText =
+      "🚫 Sorry! This option is temporarily unavailable. Please try another option! 😂";
+    return;
+  }
+
+  answered = true;
+
+  document.querySelectorAll("#options button")
+    .forEach(button => button.disabled = true);
+
+  let message = q.message;
+
+  if (q.messages) {
+    message = q.messages[index];
+  }
+
+  document.getElementById("feedback").innerText = message;
+
+  if (current === 9) {
+    document.getElementById("feedback").innerText =
+      "🏆 Congratulations! You have won the game! ❤️";
+  }
+
+  document.getElementById("nextButton")
+    .classList.remove("hidden");
+}
+
+// NEXT QUESTION
+
+function nextQuestion() {
+  history.push({screen:"quiz",question:current});
+
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showBonus();
+  }
+}
+
+// BONUS
+
+function showBonus() {
+  hideAll();
+  document.getElementById("bonus").classList.remove("hidden");
+
+  const options = [
+    "Tyo",
+    "taii",
+    "Non of them only kissi",
+    "Option 1 and 2"
+  ];
+
+  const area = document.getElementById("bonusOptions");
+  area.innerHTML = "";
+
+  document.getElementById("bonusFeedback").innerText = "";
+  document.getElementById("bonusNext").classList.add("hidden");
+
+  options.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.innerText =
+      String.fromCharCode(65+index)+". "+option;
+
+    button.onclick = () => {
+      if (index !== 3) {
+        document.getElementById("bonusFeedback").innerText =
+          "🚫 Sorry! This option is temporarily unavailable! 🤪";
+        return;
+      }
+
+      area.querySelectorAll("button")
+        .forEach(b => b.disabled = true);
+
+      document.getElementById("bonusFeedback").innerText =
+        "Correct answer! You know Pratik very well! 😂❤️";
+
+      document.getElementById("bonusNext")
+        .classList.remove("hidden");
+    };
+
+    area.appendChild(button);
+  });
+}
+
+// FINAL
+
+function showFinal() {
+  navigate("final");
+}
+
+</script>
+
+</body>
+</html>
+
